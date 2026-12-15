@@ -22,11 +22,11 @@ public class Main {
 
         Session session = sessionFactory.openSession();
 
-        Transaction transaction = session.beginTransaction();
-        session.persist(student);
+        Student student2 = session.get(Student.class, 2);
 
-        transaction.commit();
+        session.close();
+        sessionFactory.close();
 
-        System.out.println(student);
+        System.out.println(student2);
     }
 }
