@@ -27,7 +27,6 @@ public class Main {
 
         transaction.commit();
 
-
         System.out.println(student);
     }
 }
