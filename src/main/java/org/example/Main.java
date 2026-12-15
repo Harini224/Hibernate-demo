@@ -9,11 +9,11 @@ import org.hibernate.cfg.Configuration;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Student student = new Student();
-        student.setId(3);
-        student.setName("matt");
-        student.setAge(20);
-
+        Student student;
+//                = new Student();
+//        student.setId(1);
+//        student.setName("Harini");
+//        student.setAge(24);
 
         SessionFactory sessionFactory =  new Configuration()
                 .addAnnotatedClass(org.example.Student.class)
@@ -22,11 +22,19 @@ public class Main {
 
         Session session = sessionFactory.openSession();
 
-        Student student2 = session.get(Student.class, 2);
+        student = session.find(Student.class,2);
+
+        Transaction transaction = session.beginTransaction();
+
+        session.remove(student);
+
+//      session.merge(student); // for updating a column using a object
+
+        transaction.commit();
 
         session.close();
         sessionFactory.close();
 
-        System.out.println(student2);
+        System.out.println(student);
     }
 }
